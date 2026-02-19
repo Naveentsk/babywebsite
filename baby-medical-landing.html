@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TinyHealth - Baby Medical Products</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-cream: #FFF8F0;
+            --soft-peach: #FFE5D9;
+            --gentle-pink: #FFC9D4;
+            --sky-blue: #D4E7F7;
+            --mint-green: #D4F1E8;
+            --warm-coral: #FFB4A2;
+            --deep-navy: #2D3E50;
+            --soft-gray: #8B9DAF;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--primary-cream);
+            color: var(--deep-navy);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 248, 240, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 2px solid var(--soft-peach);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+            color: var(--warm-coral);
+            font-weight: 400;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--deep-navy);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--deep-navy);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--warm-coral);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--warm-coral);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--deep-navy);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 6rem 5% 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            min-height: calc(100vh - 80px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, var(--soft-peach) 0%, transparent 70%);
+            opacity: 0.5;
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-50px, 50px) rotate(10deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--deep-navy);
+            font-weight: 400;
+        }
+
+        .hero h1 .highlight {
+            color: var(--warm-coral);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            color: var(--soft-gray);
+            max-width: 500px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--warm-coral);
+            color: var(--white);
+            box-shadow: 0 4px 20px rgba(255, 180, 162, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #FF9E89;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(255, 180, 162, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--deep-navy);
+            border: 2px solid var(--deep-navy);
+        }
+
+        .btn-secondary:hover {
+            background: var(--deep-navy);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .hero-image-container {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(45, 62, 80, 0.15);
+        }
+
+        .hero-image-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(135deg, var(--mint-green) 0%, var(--sky-blue) 50%, var(--gentle-pink) 100%);
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            padding: 2rem 5%;
+            background: var(--white);
+            animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        }
+
+        .trust-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .trust-item {
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .trust-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--soft-peach);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .trust-item:hover .trust-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .trust-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--deep-navy);
+        }
+
+        .trust-item p {
+            font-size: 0.9rem;
+            color: var(--soft-gray);
+        }
+
+        /* Products Section */
+        .products {
+            padding: 6rem 5%;
+            background: linear-gradient(180deg, var(--primary-cream) 0%, var(--soft-peach) 100%);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--deep-navy);
+            font-weight: 400;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--soft-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(45, 62, 80, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--warm-coral), var(--gentle-pink), var(--sky-blue));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(45, 62, 80, 0.15);
+        }
+
+        .product-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--mint-green), var(--sky-blue));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--deep-navy);
+        }
+
+        .product-card p {
+            color: var(--soft-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .product-link {
+            color: var(--warm-coral);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s ease;
+        }
+
+        .product-link:hover {
+            gap: 1rem;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 5%;
+            background: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .feature-image {
+            position: relative;
+        }
+
+        .feature-image-wrapper {
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(45, 62, 80, 0.12);
+            position: relative;
+        }
+
+        .feature-image-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, var(--mint-green) 100%);
+            opacity: 0.2;
+        }
+
+        .feature-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .feature-content h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--deep-navy);
+            font-weight: 400;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .feature-list li {
+            padding: 1rem 0;
+            padding-left: 3rem;
+            position: relative;
+            font-size: 1.1rem;
+            color: var(--soft-gray);
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background: var(--mint-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--deep-navy);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 6rem 5%;
+            background: linear-gradient(180deg, var(--soft-peach) 0%, var(--primary-cream) 100%);
+        }
+
+        .testimonial-slider {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(45, 62, 80, 0.08);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-family: 'DM Serif Display', serif;
+            font-size: 8rem;
+            color: var(--soft-peach);
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: var(--deep-navy);
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gentle-pink), var(--warm-coral));
+        }
+
+        .author-info h4 {
+            color: var(--deep-navy);
+            margin-bottom: 0.3rem;
+        }
+
+        .author-info p {
+            color: var(--soft-gray);
+            font-size: 0.95rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--warm-coral) 0%, var(--gentle-pink) 100%);
+            text-align: center;
+            color: var(--white);
+        }
+
+        .cta-section h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+        }
+
+        .cta-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .cta-form input {
+            flex: 1;
+            min-width: 250px;
+            padding: 1.2rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .cta-form button {
+            padding: 1.2rem 3rem;
+            background: var(--deep-navy);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .cta-form button:hover {
+            background: #1f2d3d;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-navy);
+            color: var(--white);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--warm-coral);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                width: 300px;
+                height: calc(100vh - 80px);
+                background: var(--white);
+                flex-direction: column;
+                padding: 3rem 2rem;
+                box-shadow: -5px 0 20px rgba(0, 0, 0, 0.1);
+                transition: right 0.4s ease;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 3rem 5%;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .cta-buttons {
+                justify-content: center;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .feature-content {
+                text-align: center;
+            }
+
+            .feature-list li {
+                text-align: left;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+
+            .cta-section h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .btn {
+                padding: 0.9rem 2rem;
+                font-size: 1rem;
+            }
+
+            .trust-container {
+                gap: 2rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .product-card {
+                padding: 2rem;
+            }
+
+            .testimonial-card {
+                padding: 2rem;
+            }
+
+            .cta-form {
+                flex-direction: column;
+            }
+
+            .cta-form input {
+                min-width: 100%;
+            }
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Tiny<span>Health</span></div>
+        <ul class="nav-links">
+            <li><a href="#products">Products</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Gentle Care for Your <span class="highlight">Little One</span></h1>
+            <p>Premium medical products designed specifically for babies. Safe, tested, and trusted by pediatricians worldwide.</p>
+            <div class="cta-buttons">
+                <a href="#products" class="btn btn-primary">Explore Products</a>
+                <a href="#contact" class="btn btn-secondary">Get Started</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-image-container">
+                <svg width="600" height="500" viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Baby illustration placeholder -->
+                    <circle cx="300" cy="200" r="120" fill="#FFE5D9"/>
+                    <circle cx="280" cy="180" r="15" fill="#2D3E50"/>
+                    <circle cx="320" cy="180" r="15" fill="#2D3E50"/>
+                    <path d="M 260 220 Q 300 240 340 220" stroke="#2D3E50" stroke-width="3" fill="none"/>
+                    <ellipse cx="300" cy="340" rx="140" ry="100" fill="#D4E7F7"/>
+                    <rect x="200" y="380" width="200" height="80" rx="40" fill="#D4F1E8"/>
+                    <!-- Medical symbols -->
+                    <circle cx="450" cy="150" r="30" fill="#FFC9D4" opacity="0.5"/>
+                    <path d="M 450 135 L 450 165 M 435 150 L 465 150" stroke="white" stroke-width="3"/>
+                    <circle cx="150" cy="350" r="25" fill="#FFB4A2" opacity="0.5"/>
+                    <path d="M 150 340 L 150 360 M 140 350 L 160 350" stroke="white" stroke-width="3"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <section class="trust-badges">
+        <div class="trust-container">
+            <div class="trust-item">
+                <div class="trust-icon">🏥</div>
+                <h3>Pediatrician Approved</h3>
+                <p>Endorsed by healthcare professionals</p>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">✓</div>
+                <h3>100% Safe</h3>
+                <p>FDA certified & rigorously tested</p>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">🌿</div>
+                <h3>Natural Materials</h3>
+                <p>BPA-free & hypoallergenic</p>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">❤️</div>
+                <h3>Trusted by Parents</h3>
+                <p>50,000+ happy families</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="section-header fade-in">
+            <h2>Our Product Range</h2>
+            <p>Everything you need for your baby's health and wellness, all in one place</p>
+        </div>
+        <div class="product-grid">
+            <div class="product-card fade-in">
+                <div class="product-icon">🌡️</div>
+                <h3>Digital Thermometers</h3>
+                <p>Fast, accurate temperature readings in seconds. Safe for all ages with gentle touch technology.</p>
+                <a href="#" class="product-link">Learn More →</a>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-icon">💧</div>
+                <h3>Nasal Aspirators</h3>
+                <p>Gentle suction to help your baby breathe easier. Easy to clean and use.</p>
+                <a href="#" class="product-link">Learn More →</a>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-icon">💊</div>
+                <h3>Medicine Dispensers</h3>
+                <p>Accurate dosing made simple. Designed to reduce spills and tears.</p>
+                <a href="#" class="product-link">Learn More →</a>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-icon">🩹</div>
+                <h3>First Aid Kits</h3>
+                <p>Complete care package with baby-safe supplies for minor injuries and emergencies.</p>
+                <a href="#" class="product-link">Learn More →</a>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-icon">🧴</div>
+                <h3>Skincare Essentials</h3>
+                <p>Dermatologist-tested lotions, creams, and balms for sensitive baby skin.</p>
+                <a href="#" class="product-link">Learn More →</a>
+            </div>
+            <div class="product-card fade-in">
+                <div class="product-icon">🌙</div>
+                <h3>Sleep Monitors</h3>
+                <p>Peace of mind with smart monitoring technology that tracks your baby's sleep patterns.</p>
+                <a href="#" class="product-link">Learn More →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="features-grid">
+            <div class="feature-content fade-in">
+                <h2>Why Parents Choose TinyHealth</h2>
+                <ul class="feature-list">
+                    <li>Clinically tested and proven safe for newborns and infants</li>
+                    <li>Made from premium, non-toxic materials</li>
+                    <li>Easy to use, even in the middle of the night</li>
+                    <li>24/7 customer support from pediatric specialists</li>
+                    <li>30-day money-back guarantee</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary">Get Started Today</a>
+            </div>
+            <div class="feature-image fade-in">
+                <div class="feature-image-wrapper">
+                    <svg width="600" height="500" viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Parent and baby illustration -->
+                        <ellipse cx="300" cy="400" rx="200" ry="60" fill="#D4E7F7" opacity="0.3"/>
+                        <circle cx="300" cy="250" r="100" fill="#FFE5D9"/>
+                        <circle cx="280" cy="230" r="12" fill="#2D3E50"/>
+                        <circle cx="320" cy="230" r="12" fill="#2D3E50"/>
+                        <path d="M 270 270 Q 300 285 330 270" stroke="#2D3E50" stroke-width="2" fill="none"/>
+                        <!-- Arms holding baby -->
+                        <path d="M 150 300 Q 200 280 250 300" stroke="#FFB4A2" stroke-width="30" stroke-linecap="round"/>
+                        <path d="M 450 300 Q 400 280 350 300" stroke="#FFB4A2" stroke-width="30" stroke-linecap="round"/>
+                        <!-- Heart -->
+                        <path d="M 300 200 L 315 185 Q 325 175 325 165 Q 325 150 310 150 Q 300 150 300 160 Q 300 150 290 150 Q 275 150 275 165 Q 275 175 285 185 Z" fill="#FFC9D4"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header fade-in">
+            <h2>Trusted by Parents</h2>
+            <p>See what families are saying about TinyHealth</p>
+        </div>
+        <div class="testimonial-slider">
+            <div class="testimonial-card fade-in">
+                <p class="testimonial-text">The digital thermometer is a lifesaver! It's so quick and accurate, and my baby doesn't even fuss when I use it. I recommend it to all my new parent friends.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar"></div>
+                    <div class="author-info">
+                        <h4>Sarah Mitchell</h4>
+                        <p>Mother of two</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card fade-in">
+                <p class="testimonial-text">As a first-time parent, I was nervous about everything. TinyHealth products gave me confidence and peace of mind. The quality is outstanding and customer service is wonderful.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar"></div>
+                    <div class="author-info">
+                        <h4>James Rodriguez</h4>
+                        <p>New father</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <h2>Ready to Give Your Baby the Best Care?</h2>
+        <p>Join thousands of happy parents. Get 15% off your first order.</p>
+        <form class="cta-form">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit">Get My Discount</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>TinyHealth</h3>
+                <p>Premium medical products for your little ones. Safe, trusted, and loved by parents worldwide.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Products</h3>
+                <ul>
+                    <li><a href="#">Thermometers</a></li>
+                    <li><a href="#">Aspirators</a></li>
+                    <li><a href="#">Medicine Dispensers</a></li>
+                    <li><a href="#">First Aid Kits</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our Mission</a></li>
+                    <li><a href="#">Certifications</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 TinyHealth. All rights reserved. Made with ❤️ for little ones.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form Submission
+        document.querySelector('.cta-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = e.target.querySelector('input').value;
+            alert(`Thank you for subscribing! Check ${email} for your 15% discount code.`);
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
